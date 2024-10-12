@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import './assets/main.scss'
 
 import { createApp } from 'vue'

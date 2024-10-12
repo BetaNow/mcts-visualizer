@@ -1,6 +1,9 @@
 <template>
   <header>
-    <h1>MCTS Tic-tac-toe (Monte Carlo Tree Search) -&nbsp;</h1>
+    <div>
+      <h1>MCTS Visualizer</h1>
+      <p>Watch Monte Carlo Tree Search think, one step at a time, on a game of tic-tac-toe.</p>
+    </div>
     <!-- Github button from: https://buttons.github.io/ -->
     <GithubButton href="https://github.com/BetaNow/mcts-visualizer" data-color-scheme="no-preference: light; light: light; dark: dark;" data-icon="octicon-star" data-size="large" data-show-count="true" aria-label="Star BetaNow/mcts-visualizer on GitHub">
       Star
@@ -8,21 +11,26 @@
   </header>
 </template>
 
-<script>
-import GithubButton from 'vue-github-button';
-
-export default {
-  components: { GithubButton }
-}
+<script setup lang="ts">
+import GithubButton from 'vue-github-button'
 </script>
 
 <style scoped lang="scss">
 header {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 1rem;
-  background-color: #f8f9fa;
-  border-bottom: 1px solid #e9ecef;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: 1.25rem;
+}
+
+p {
+  color: var(--ink-soft);
 }
 </style>
