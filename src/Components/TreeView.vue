@@ -3,7 +3,7 @@
     ref="container"
     class="tree"
     :class="{ 'is-dragging': dragStart }"
-    :style="{ '--accent': accent, '--motion': dragStart ? '0ms' : motion }"
+    :style="{ '--accent': accent, '--motion': dragStart || !isPainted ? '0ms' : motion }"
   >
     <svg
       width="100%"
@@ -119,6 +119,8 @@ function creditOf ({ id, onPath }: PlacedNode): number | null {
 const container = useTemplateRef('container')
 const view = reactive({ width: 800, height: 600 })
 const manualCamera = shallowRef<Camera | null>(null)
+/** The tree must appear in place, so nothing is animated before the first frame. */
+const isPainted = ref(false)
 
 const automaticCamera = computed(() => {
   // Room for the whole iteration is kept from its first phase, so that the tree does not jump.
@@ -130,11 +132,17 @@ const automaticCamera = computed(() => {
 const camera = computed(() => manualCamera.value ?? automaticCamera.value)
 watch(() => trace, () => { manualCamera.value = null })
 
-const observer = new ResizeObserver(([{ contentRect }]) => {
-  view.width = contentRect.width
-  view.height = contentRect.height
+function measure () {
+  view.width = container.value!.clientWidth
+  view.height = container.value!.clientHeight
+}
+const observer = new ResizeObserver(measure)
+onMounted(() => {
+  // The observer only reports after the first layout, which would show the tree off centre.
+  measure()
+  observer.observe(container.value!)
+  requestAnimationFrame(() => { isPainted.value = true })
 })
-onMounted(() => observer.observe(container.value!))
 onBeforeUnmount(() => observer.disconnect())
 
 function zoomAt (factor: number, x = view.width / 2, y = view.height / 2) {
